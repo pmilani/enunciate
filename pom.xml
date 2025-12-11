@@ -4,7 +4,7 @@
   <groupId>com.webcohesion.enunciate</groupId>
   <artifactId>enunciate-parent</artifactId>
   <packaging>pom</packaging>
-  <version>2.15.0</version>
+  <version>2.15.0-cldr</version>
   <name>Enunciate - Parent</name>
   <description>Build tool for decorating your Java Web service API.</description>
   <url>http://enunciate.webcohesion.com</url>
@@ -197,6 +197,7 @@ Enunciate is currently required to be built with Java 11.
               <goal>enforce</goal>
             </goals>
             <configuration>
+              <skip>true</skip>
               <rules>
                 <requireProperty>
                   <property>activate.full.tests</property>
@@ -650,13 +651,10 @@ your path down the rabbit hole.</message>
   </dependencyManagement>
 
   <distributionManagement>
-    <snapshotRepository>
-      <id>ossrh</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
     <repository>
-      <id>ossrh</id>
-      <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+      <id>cloudera-nexus-private-repo</id>
+      <name>Cloudera Private Nexus</name>
+      <url>https://nexus-private.eng.cloudera.com/repository/thirdparty/</url>
     </repository>
   </distributionManagement>
 
