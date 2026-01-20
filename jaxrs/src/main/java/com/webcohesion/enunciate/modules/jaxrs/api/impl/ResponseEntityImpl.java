@@ -36,6 +36,7 @@ import com.webcohesion.enunciate.javac.javadoc.JavaDoc;
 import com.webcohesion.enunciate.metadata.DocumentationExample;
 import com.webcohesion.enunciate.modules.jaxrs.model.ResourceMethod;
 import com.webcohesion.enunciate.modules.jaxrs.model.ResourceRepresentationMetadata;
+import com.webcohesion.enunciate.modules.jaxrs.model.util.BaseTypeFormat;
 import com.webcohesion.enunciate.util.ExampleUtils;
 import com.webcohesion.enunciate.util.TypeHintUtils;
 
@@ -76,7 +77,10 @@ public class ResponseEntityImpl implements Entity {
 
       if (!descriptorFound) {
         CustomMediaTypeDescriptor descriptor = new CustomMediaTypeDescriptor(mt.getMediaType(), mt.getQualityOfSource());
-        descriptor.setDataType(new CustomDataTypeReference(BaseType.fromType(this.responseMetadata.getDelegate())));
+        descriptor.setDataType(new CustomDataTypeReference(
+            BaseType.fromType(this.responseMetadata.getDelegate()),
+            BaseTypeFormat.inferFrom(mt, this.responseMetadata.getDelegate())
+        ));
         CustomSyntax syntax = new CustomSyntax(descriptor);
         descriptor.setExample(loadExample(syntax, descriptor));
         mts.add(descriptor);
